@@ -357,6 +357,13 @@ and Wildcat. This is on by default in the ANSI viewer, but it can be
 toggled to strip the codes, or pass them through untranslated, by
 pressing '@'.
 
+The ANSI viewer also shows the pipe color codes used by Renegade, Telegard
+and other boards, such as '|04' or '|15'. Press '|' to switch between showing
+them as colors, stripping them, and passing them through untranslated. The
+letter window always strips the codes '|00' to '|23', so they are also gone
+from quoted text and from a message saved to a file. Your own replies and
+messages in Internet areas keep them.
+
 As of version 0.46, the ANSI viewer also includes limited support for
 AVATAR (level 0) and BSAVE (text only) screens. These can be toggled via
 CTRL-V and CTRL-B, respectively.

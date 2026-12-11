@@ -328,7 +328,10 @@ const char *findURL(const char *text, long len, long *ulen)
 
     for (long i = 0; i < len; i++) {
         unsigned char before = i ? text[i - 1] : ' ';
-        if ((before < 128) && isalnum(before))
+        // A pipe color code such as |11 may come right before it
+        bool piped = (i >= 3) && ('|' == text[i - 3]) &&
+                     isdigit((unsigned char) text[i - 2]) && isdigit(before);
+        if ((before < 128) && isalnum(before) && !piped)
             continue;
 
         // Not the end of a host name or an email address: bob@www.example.com

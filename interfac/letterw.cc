@@ -180,6 +180,10 @@ void LetterWindow::MakeChain(int columns, bool rejoin, bool screen)
     }
     bool inet = !(!(mm.areaList->getType() & INTERNET));
 
+    // Pipe color codes are a BBS thing; the user's own replies keep theirs,
+    // since splitting one writes this chain back out.
+    bool pipes = !inet && !mm.areaList->isReplyArea();
+
     DestroyChain();
 
     letter_in_chain = mm.letterList->getCurrent();
@@ -309,6 +313,14 @@ void LetterWindow::MakeChain(int columns, bool rejoin, bool screen)
 
                             break;
                     case '|':
+                        // Renegade/Telegard pipe color code, |00 to |23
+                        if (pipes && (each == '|')
+                            && isdigit((unsigned char) src[1])
+                            && isdigit((unsigned char) src[2])
+                            && ((src[1] - '0') * 10 + (src[2] - '0') < 24)) {
+                            src += 3;
+                            continue;
+                        }
                         if ((len == 0) && (Normal == tmpattr))
                             tmpattr = Quoted;
                         break;
@@ -324,7 +336,7 @@ void LetterWindow::MakeChain(int columns, bool rejoin, bool screen)
                     }
 
                     if ((each != ' ') && (each != '\t') && !begin)
-                        begin = src;
+                        begin = dest;
 
                     if (each) {
                         int n = 1, w = 1;
@@ -356,11 +368,11 @@ void LetterWindow::MakeChain(int columns, bool rejoin, bool screen)
 
                 // The word being cut is the last x bytes copied. If it is
                 // the whole line (text with no spaces), break it instead.
-                // src can skip bytes it never copies, so x is measured
-                // only when it lies inside the line.
+                // begin points into the copied text, not src, because src
+                // skips the color codes it strips.
                 int wordcols = 0;
                 if (begin) {
-                    x = src - begin;
+                    x = dest - begin;
                     wordcols = (chainUtf8 && (x < len)) ?
                                u8width(dest - x, x, true) : x;
                 }

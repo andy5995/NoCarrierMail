@@ -4,6 +4,9 @@ Revision History
 (in-progress)
 -------------
 
+- The letter window now strips pipe color codes ('|00' to '|23'). Press 'v'
+  to see them as colors in the ANSI viewer.
+
 0.56 - 2026-11-12
 -----------------
 

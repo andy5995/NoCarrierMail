@@ -123,6 +123,8 @@ int main()
     CHECK(urlIs("*https://x.y/b*", "https://x.y/b"));
     CHECK(urlIs("bob@www.example.com, www.ok.org", "www.ok.org"));
     CHECK(urlIs("mirror-www.example.net", 0));
+    CHECK(urlIs("Visit |11http://x.y/z|07 now", "http://x.y/z"));
+    CHECK(urlIs("a1http://x.y 11www.a.b", 0));
 
     // no address; a prefix inside a word; a bare scheme
     CHECK(urlIs("nothing here", 0));
